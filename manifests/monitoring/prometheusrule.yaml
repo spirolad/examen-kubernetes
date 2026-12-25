@@ -5,6 +5,7 @@ metadata:
   namespace: todolist
   labels:
     app: backend
+    release: prometheus   # requis par le ruleSelector de Prometheus
     # Ces labels sont importants pour que Prometheus découvre la PrometheusRule
     # Ils doivent correspondre aux labels du RuleSelector dans la config Prometheus
 spec:

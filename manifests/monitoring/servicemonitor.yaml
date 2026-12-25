@@ -5,7 +5,7 @@ metadata:
   namespace: todolist
   labels:
     app: backend
-    release: kube-prometheus-stack
+    release: prometheus
 spec:
   selector:
     matchLabels:
