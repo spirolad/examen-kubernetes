@@ -9,6 +9,4 @@ data:
   DB_HOST: postgres.db.svc.cluster.local
   DB_PORT: "5432"
   DB_NAME: tpkubernetes
-  # libpq : borne la connexion à 2s. Sans ça, psycopg2.connect bloque la boucle asyncio quand la DB
-  # est indisponible, /health ne répond plus et la liveness probe tue le conteneur.
   PGCONNECT_TIMEOUT: "2"
