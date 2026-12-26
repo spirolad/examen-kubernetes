@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: fluent-bit-custom-parsers
+  namespace: logging
+data:
+  custom_parsers.conf: |
+    [PARSER]
+        Name        uvicorn_access
+        Format      regex
+        Regex       ^(?<time>\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}) (?<level>[A-Z]+):\s+(?<client_ip>[^:]+):(?<client_port>\d+)\s+-\s+"(?<method>[A-Z]+)\s+(?<path>[^ ]+)\s+(?<protocol>[^"]+)"\s+(?<status>\d{3})
+        Time_Key    time
+        Time_Format %Y-%m-%d %H:%M:%S
+
+    [PARSER]
+        Name        nginx_access
+        Format      regex
+        Regex       ^(?<remote>[^ ]+) [^ ]+ [^ ]+ \[(?<time>[^\]]+)\] "(?<method>[A-Z]+) (?<path>[^ ]+) (?<protocol>[^"]+)" (?<status>\d{3}) (?<bytes>\d+) "(?<referer>[^"]*)" "(?<agent>[^"]*)" "(?<forwarded_for>[^"]*)"
+        Time_Key    time
+        Time_Format %d/%b/%Y:%H:%M:%S %z
